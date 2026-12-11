@@ -54,8 +54,7 @@ snooze: {
 kitchen: {
   time:'07:50', scene:'kitchen',
   cast:[{s:'tom', x:120, emote:'?'}, {s:'jack', x:40}],
-  text:"The kitchen. Fairy lights. Cold coffee. On the fridge, a yellow Post-it in Anna's handwriting:\n\n\"DON'T FORGET THE THING TODAY. You KNOW what the thing is. Love you, A x\nP.S. I mean it, Tom.\"\n\nYou do not know what the thing is.\n\nYour phone buzzes. Two different friends are \"outside now!\" to take you to two different 8am breakfasts. You said yes to both. In the same voice note.",
-  fx:{booked:'two breakfasts'},
+  text:"The kitchen. Fairy lights. Cold coffee. On the fridge, a yellow Post-it in Anna's handwriting:\n\n\"DON'T FORGET THE THING TODAY. You KNOW what the thing is. Love you, A x\nP.S. I mean it, Tom.\"\n\nYou do not know what the thing is.",
   choices:[
     {t:"Text Anna: \"what's the thing? x\"", to:'text_anna'},
     {t:"Search the house like a detective.", to:'hallway'},
@@ -143,17 +142,16 @@ moby_correct: {
 
 pb: {
   time:'09:20', scene:'seafront',
-  fx:{look:'Lex Luthor'},
   cast:[{s:'tomRun', x:120, outfit:'run', emote:'!'}],
-  text:"Lungs: on fire. Legs: jelly. Knee: making a formal complaint. Pride: immense.\n\nYour watch buzzes. NEW 5K PB.\n\nBy the time you reach the studio you've had 47 kudos. Three are from Moby fan accounts. One is from a Lex Luthor cosplay group.",
+  text:"Lungs: on fire. Legs: jelly. Knee: making a formal complaint. Pride: immense.\n\nYour watch buzzes. NEW 5K PB.\n\nBy the time you reach the studio you've had 47 kudos. Three are from Moby fan accounts.",
   choices:[{t:"Walk into the studio like a hero. A sweaty hero.", to:'studio'}]
 },
 
 bus: {
   time:'09:00', scene:'bus',
   cast:[{s:'tom', x:40, phone:true}, {s:'girl', x:130, y:71, flip:true, emote:'?'}],
-  fx:{moby:1, booked:'the dentist'},
-  text:"Top deck. Front seat. You are the captain of the number 7.\n\nHeadphones on. A noughties indie playlist. You air-drum the whole of a song about a girl from a Northern town and miss your stop by four stops. A text: \"Your dentist appointment started 10 minutes ago.\" Fair enough.\n\nA small girl across the aisle stares at you for a full minute. Then:\n\n\"Mummy. Is that MOBY?\"",
+  fx:{moby:1},
+  text:"Top deck. Front seat. You are the captain of the number 7.\n\nHeadphones on. A noughties indie playlist. You air-drum the whole of a song about a girl from a Northern town and miss your stop by four stops.\n\nA small girl across the aisle stares at you for a full minute. Then:\n\n\"Mummy. Is that MOBY?\"",
   choices:[
     {t:"Nod. Wave mysteriously.", to:'bus_wave', fx:{cool:1, set:{moby:true}}},
     {t:"\"No, I'm Tom. I make video games!\"", to:'bus_tom', fx:{dad:1}},
@@ -177,8 +175,8 @@ bus_tom: {
 studio: {
   time:'10:00', scene:'studio',
   cast:[{s:'tom', x:150}, {s:'sam', x:20}],
-  fx:{look:'Walter White', booked:'a mortgage meeting'},
-  text:"The studio. Creative Director. The big chair. (It's a beanbag. Your back is in its forties and hates it.)\n\nYour 10am has turned up twice: the whole pitch team, and a man from the bank about your mortgage. He's sat at the back. He seems to be enjoying himself.\n\nThe new intern whispers to Sam that you look \"exactly like the Breaking Bad guy\". Sam does not correct them.\n\nSam, Lead Designer, clicks to slide one of the big greenlight pitch.\n\n\"So... it's a cosy farming game?\"\n\nEveryone turns to you. Say something visionary.",
+  fx:{look:'Walter White'},
+  text:"The studio. Creative Director. The big chair. (It's a beanbag. Your back is in its forties and hates it.)\n\nThe new intern whispers to Sam that you look \"exactly like the Breaking Bad guy\". Sam does not correct them.\n\nSam, Lead Designer, clicks to slide one of the big greenlight pitch.\n\n\"So... it's a cosy farming game?\"\n\nEveryone turns to you. Say something visionary.",
   choices:[
     {t:"\"Love it. But what if it was a soulslike?\"", to:'pitch_souls', fx:{cool:1, set:{pitch:'souls'}}},
     {t:"\"What if... the hero was a sheep?\"", to:'pitch_sheep', fx:{mem:1, set:{pitch:'sheep'}}},
@@ -341,9 +339,8 @@ cd_break: {
 
 hall_late: {
   time:'15:25', scene:'nativity',
-  fx:{look:'the boiler man'},
   cast:s=>[{s:'tom', x:70}, {s: s.flags.improv ? 'jackLumber' : 'jackSheep', x:96, y:86, emote:'♥'}],
-  text:"You arrive at 3:25. The tiny chairs are being stacked. A shepherd is crying because he dropped his tea towel. The caretaker asks if you're \"here about the boiler\".\n\nThen a small sheep hurtles across the hall and headbutts you in the knees.\n\n\"DADDY! I was the BEST SHEEP!\"",
+  text:"You arrive at 3:25. The tiny chairs are being stacked. A shepherd is crying because he dropped his tea towel.\n\nThen a small sheep hurtles across the hall and headbutts you in the knees.\n\n\"DADDY! I was the BEST SHEEP!\"",
   choices:[{t:"Scoop him up.", to:'end_late'}]
 },
 
@@ -357,8 +354,7 @@ blank: {
 home_eve: {
   time:'18:00', scene:'livingroom',
   cast:[{s:'tom', x:40, emote:'!'}, {s:'jackSheep', x:100, y:58}, {s:'anna', x:124, y:52, emote:'?'}],
-  fx:{booked:'a gig AND a dinner'},
-  text:"You get home, whistling. Jack is on the sofa in a fluffy onesie with ears. Anna is next to him, wearing The Face. Also in the living room: a babysitter you booked for tonight's gig, and the mate you invited round for dinner tonight instead of the gig.\n\n\"Daddy,\" says Jack. \"I was the best sheep.\"\n\nThe nativity. Sheep Number Three. Six weeks of baa-ing.\n\nOh no. Oh no no no.",
+  text:"You get home, whistling. Jack is on the sofa in a fluffy onesie with ears. Anna is next to him, wearing The Face.\n\n\"Daddy,\" says Jack. \"I was the best sheep.\"\n\nThe nativity. Sheep Number Three. Six weeks of baa-ing.\n\nOh no. Oh no no no.",
   choices:[{t:"Do what you do best. Make a game.", to:'end_forgot'}]
 },
 
