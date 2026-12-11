@@ -31,7 +31,7 @@ $('mute').onclick = ()=>{ muted = !muted; try{ localStorage.setItem('tomsworld.m
 updMute();
 
 // ── state ──
-function fresh(){ return {dad:3, cool:3, mem:0, moby:0, flags:{}}; }
+function fresh(){ return {dad:3, cool:3, mem:0, moby:0, looks:[], booked:[], flags:{}}; }
 const val = (v)=> typeof v === 'function' ? v(st) : v;
 
 function applyFx(fx){
@@ -46,6 +46,8 @@ function applyFx(fx){
     }
   }
   if(fx.moby){ st.moby += fx.moby; msgs.push(['MOBY SIGHTING #'+st.moby, true]); }
+  if(fx.look && !st.looks.includes(fx.look)){ st.looks.push(fx.look); msgs.push(['MISTAKEN FOR: '+fx.look.toUpperCase(), true]); }
+  if(fx.booked){ st.booked.push(fx.booked); msgs.push(['DOUBLE-BOOKED: '+fx.booked.toUpperCase(), false]); }
   if(fx.set) Object.assign(st.flags, fx.set);
   msgs.forEach((m,i)=> setTimeout(()=>toast(m[0], m[1]), i*350));
 }
@@ -121,6 +123,8 @@ function showEnd(){
     ['Dad rating', rating()],
     ['Cool points', st.cool + ' / ' + MAX],
     ['Times mistaken for Moby', String(st.moby)],
+    ['Also mistaken for', st.looks.length ? st.looks.join(', ') : 'nobody (suspicious)'],
+    ['Things double-booked', st.booked.length ? st.booked.length + ' (' + st.booked.join(', ') + ')' : '0 (a Christmas miracle)'],
     ['Endings found', f.length + ' / ' + ENDINGS.length],
   ];
   $('end-stats').innerHTML = rows.map(()=>'<li></li>').join('');
