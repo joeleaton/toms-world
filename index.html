@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tom's World</title>
+<meta name="description" content="A tiny choose-your-own-adventure about Tom. Not Moby.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="cab">
+  <header id="hud">
+    <span id="clock">05:47</span>
+    <span class="stat" title="Dad points">DAD <b id="s-dad"></b></span>
+    <span class="stat" title="Cool points">COOL <b id="s-cool"></b></span>
+    <span class="stat" title="How close Tom is to remembering THE THING">BRAIN <b id="s-mem"></b></span>
+    <button id="mute" aria-label="Toggle sound">♪ ON</button>
+  </header>
+
+  <div id="screen">
+    <canvas id="cv" width="192" height="108"></canvas>
+    <div id="toast" aria-live="polite"></div>
+
+    <section id="title" class="overlay">
+      <h1>TOM'S<br>WORLD</h1>
+      <p class="tag">A choose-your-own-adventure.<br><em>(Not Moby.)</em></p>
+      <button id="start" class="big">PRESS START</button>
+      <p id="found" class="found"></p>
+    </section>
+
+    <section id="end" class="overlay hidden">
+      <p class="small">ENDING UNLOCKED</p>
+      <h2 id="end-title"></h2>
+      <ul id="end-stats"></ul>
+      <p id="gift" class="gift"></p>
+      <div class="row">
+        <button id="again" class="big">PLAY AGAIN</button>
+        <button id="gallery-btn">ENDINGS</button>
+      </div>
+    </section>
+
+    <section id="gallery" class="overlay hidden">
+      <h2>ENDINGS</h2>
+      <ol id="gal-list"></ol>
+      <button id="gal-close">BACK</button>
+    </section>
+  </div>
+
+  <section id="box">
+    <p id="text" aria-live="polite"></p>
+    <div id="choices"></div>
+  </section>
+</main>
+<p id="foot">Press 1–3 or tap to choose · Space to skip text</p>
+
+<script src="js/sprites.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/story.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
