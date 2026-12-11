@@ -46,8 +46,8 @@ function applyFx(fx){
     }
   }
   if(fx.moby){ st.moby += fx.moby; msgs.push(['MOBY SIGHTING #'+st.moby, true]); }
-  if(fx.look && !st.looks.includes(fx.look)){ st.looks.push(fx.look); msgs.push(['MISTAKEN FOR: '+fx.look.toUpperCase(), true]); }
-  if(fx.booked){ st.booked.push(fx.booked); msgs.push(['DOUBLE-BOOKED: '+fx.booked.toUpperCase(), false]); }
+  if(fx.look && !st.looks.includes(fx.look)){ st.looks.push(fx.look); }
+  if(fx.booked){ st.booked.push(fx.booked); }
   if(fx.set) Object.assign(st.flags, fx.set);
   msgs.forEach((m,i)=> setTimeout(()=>toast(m[0], m[1]), i*350));
 }
