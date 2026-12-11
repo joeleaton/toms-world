@@ -91,6 +91,7 @@ button.big:hover,#end button:hover,#gallery button:hover{filter:brightness(1.15)
 .gift{margin:0;max-width:34em;color:#ffd6e0;font-size:clamp(16px,2.8vw,21px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #end button#gallery-btn{background:#3b2d66}
+#end button#song{background:#1f6a5a}
 #gal-list{margin:0;padding:0 0 0 1.6em;text-align:left;font-size:clamp(16px,3vw,22px)}
 #gal-list li.locked{opacity:.45}
 
@@ -123,3 +124,4 @@ button.big:hover,#end button:hover,#gallery button:hover{filter:brightness(1.15)
 
 .epi{margin:0;max-width:34em;color:#9dff6a;font-size:clamp(16px,2.8vw,21px)}
 @media(max-width:560px){#toast{font-size:7px;top:4px;right:4px}}
+.credit{margin:0;font:9px/1.6 'Press Start 2P',monospace;color:var(--teal)}

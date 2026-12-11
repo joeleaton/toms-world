@@ -8,8 +8,9 @@ const KEY = 'tomsworld.endings.v1';
 let st, node, nodeId, typing = null, mode = 'title';
 
 // ── save of found endings (just this browser) ──
-function found(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
-function addFound(id){ try{ const f = found(); if(!f.includes(id)){ f.push(id); localStorage.setItem(KEY, JSON.stringify(f)); } }catch(e){} }
+function allFound(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+function found(){ return allFound().filter(x=>x!=='__song'); }
+function addFound(id){ try{ const f = allFound(); if(!f.includes(id)){ f.push(id); localStorage.setItem(KEY, JSON.stringify(f)); } }catch(e){} }
 
 // ── sound: tiny chiptune bleeps ──
 let ac = null, muted = false;
@@ -26,8 +27,13 @@ function jingle(){ // jingle bells, jingle bells, jingle all the way
   const E=659,G=784,C=523,D=587, n=[E,E,E,0,E,E,E,0,E,G,C,D,E];
   n.forEach((f,i)=> f && beep(f, .16, 'square', .05, i*.15));
 }
+const song = new Audio('music/ending.mp3'); song.preload = 'none';
+function playSong(){ song.currentTime = 0; song.muted = muted; song.play().then(updSong).catch(()=>{}); updSong(); }
+function stopSong(){ song.pause(); updSong(); }
+function updSong(){ $('song').textContent = song.paused ? '♪ PLAY THE SONG' : '■ STOP THE SONG'; }
+song.onended = updSong;
 function updMute(){ $('mute').textContent = muted ? '♪ OFF' : '♪ ON'; }
-$('mute').onclick = ()=>{ muted = !muted; try{ localStorage.setItem('tomsworld.muted', muted?'1':'0'); }catch(e){} updMute(); audio(); beep(880); };
+$('mute').onclick = ()=>{ muted = !muted; try{ localStorage.setItem('tomsworld.muted', muted?'1':'0'); }catch(e){} updMute(); song.muted = muted; audio(); beep(880); };
 updMute();
 
 // ── state ──
@@ -116,8 +122,9 @@ function rating(){
 }
 function showEnd(){
   mode = 'end';
-  jingle();
   const f = found();
+  const all = allFound();
+  if(!all.includes('__song')){ playSong(); try{ localStorage.setItem(KEY, JSON.stringify(all.concat('__song'))); }catch(e){} } else jingle();
   $('end-title').textContent = node.ending.title;
   const rows = [
     ['Dad rating', rating()],
@@ -155,12 +162,12 @@ function titleScreen(){
   const f = found();
   $('found').textContent = f.length ? 'ENDINGS FOUND: ' + f.length + ' / ' + ENDINGS.length : '';
   $('title').classList.remove('hidden'); $('end').classList.add('hidden'); $('gallery').classList.add('hidden');
-  $('text').textContent = "Meet Tom. Gamer. Runner (bad knee). Dad. Creative director. Pop-punk survivor. Owner of one (1) legendary flannel shirt. No calendar.\n\nHe is not Moby.\n\nToday, Tom has to remember THE THING.";
+  $('text').textContent = "Meet Tom. Gamer. Runner (bad knee). Dad. Husband of a high flyer (literally). Creative director. Pop-punk survivor. Owner of one (1) legendary flannel shirt. No calendar.\n\nHe is not Moby.\n\nToday, Tom has to remember THE THING.";
   $('choices').innerHTML = '';
   button('Press start', '▶', 'next', start);
 }
 function start(){
-  audio(); jingle();
+  stopSong(); audio(); jingle();
   st = fresh(); mode = 'play';
   $('title').classList.add('hidden'); $('end').classList.add('hidden'); $('gallery').classList.add('hidden');
   go('start');
@@ -168,6 +175,7 @@ function start(){
 $('start').onclick = start;
 $('again').onclick = start;
 $('gallery-btn').onclick = showGallery;
+$('song').onclick = ()=> song.paused ? playSong() : stopSong();
 $('gal-close').onclick = ()=> $('gallery').classList.add('hidden');
 
 document.addEventListener('keydown', e=>{

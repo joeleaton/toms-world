@@ -22,7 +22,7 @@ const STORY = {
 start: {
   time:'05:47', scene:'bedroom',
   cast:[{s:'tomHead', x:116, y:54, emote:'z'}, {s:'jack', x:140, y:46}],
-  text:"The last week before Christmas. 5:47am. Brighton is dark. The seagulls are asleep.\n\nJack is not.\n\nBOING. A four-year-old lands on your bladder.\n\n\"DADDY. Daddy. Daddy. BAAAAAA.\"\n\nAnna's side of the bed is cold. She left at five for the London train. Big board meeting. She's very important.",
+  text:"The last week before Christmas. 5:47am. Brighton is dark. The seagulls are asleep.\n\nJack is not.\n\nBOING. A four-year-old lands on your bladder.\n\n\"DADDY. Daddy. Daddy. BAAAAAA.\"\n\nAnna's side of the bed is cold. She's been at the New York office all week. A high flyer. Literally. She's on the overnight flight home right now, somewhere over the Atlantic, being very important.",
   choices:[
     {t:"Baa back at him. Commit to the bit.", to:'baa', fx:{dad:1, mem:1}},
     {t:"Reach for the Switch. \"One quest, mate. Then pancakes.\"", to:'switch', fx:{cool:1}},
@@ -54,7 +54,7 @@ snooze: {
 kitchen: {
   time:'07:50', scene:'kitchen',
   cast:[{s:'tom', x:120, emote:'?'}, {s:'jack', x:40}],
-  text:"The kitchen. Fairy lights. Cold coffee. On the fridge, a yellow Post-it in Anna's handwriting:\n\n\"DON'T FORGET THE THING TODAY. You KNOW what the thing is. Love you, A x\nP.S. I mean it, Tom.\"\n\nYou do not know what the thing is.",
+  text:"The kitchen. Fairy lights. Cold coffee. On the fridge, a yellow Post-it in Anna's handwriting. It has been there since Monday:\n\n\"DON'T FORGET THE THING TODAY. You KNOW what the thing is. Love you, A x\nP.S. I mean it, Tom.\"\n\nYou do not know what the thing is.",
   choices:[
     {t:"Text Anna: \"what's the thing? x\"", to:'text_anna'},
     {t:"Search the house like a detective.", to:'hallway'},
@@ -66,7 +66,7 @@ text_anna: {
   time:'07:55', scene:'kitchen',
   cast:[{s:'tom', x:120, phone:true}, {s:'jack', x:40}],
   fx:{mem:1},
-  text:"You send it. Three dots appear. Disappear. Appear.\n\nANNA: I am LITERALLY presenting to the board right now\nANNA: You KNOW what it is\nANNA: 🐑\n\nA sheep. Great. Very helpful. Very \"exec\".",
+  text:"You send it. Three dots appear. Disappear. Appear.\n\nANNA: I am LITERALLY over the Atlantic paying £18 for this wifi\nANNA: You KNOW what it is\nANNA: 🐑\n\nA sheep. Great. Very helpful. Very \"exec\".",
   choices:[
     {t:"A sheep?! Search the house for more clues.", to:'hallway'},
     {t:"Sheep. Got it. Totally got it. Out the door.", to:'dropoff'},
@@ -354,7 +354,7 @@ blank: {
 home_eve: {
   time:'18:00', scene:'livingroom',
   cast:[{s:'tom', x:40, emote:'!'}, {s:'jackSheep', x:100, y:58}, {s:'anna', x:124, y:52, emote:'?'}],
-  text:"You get home, whistling. Jack is on the sofa in a fluffy onesie with ears. Anna is next to him, wearing The Face.\n\n\"Daddy,\" says Jack. \"I was the best sheep.\"\n\nThe nativity. Sheep Number Three. Six weeks of baa-ing.\n\nOh no. Oh no no no.",
+  text:"You get home, whistling. Jack is on the sofa in a fluffy onesie with ears. Anna is next to him, still in her coat, wearing The Face. She landed at Gatwick and went straight to the nativity. In a taxi. Unlike some people.\n\n\"Daddy,\" says Jack. \"I was the best sheep.\"\n\nThe nativity. Sheep Number Three. Six weeks of baa-ing.\n\nOh no. Oh no no no.",
   choices:[{t:"Do what you do best. Make a game.", to:'end_forgot'}]
 },
 
@@ -364,7 +364,7 @@ end_legend: {
   time:'15:10', scene:'nativity',
   cast:[{s:'jackSheep', x:90, y:57, emote:'♪'}, {s:'teacher', x:130, y:43, emote:'♥'}, {s:'tom', x:6, emote:'♥'}],
   ending:{id:'legend', title:'LEGENDARY DAD'},
-  text:"Jack does the best baa in nursery history. It's loud. It's long. A grandad weeps.\n\nIn a boardroom in London, Anna, watching your livestream under the table, mutes the CEO to cheer.\n\nANNA: You remembered!! x\n\nYou did. Sort of. Eventually. With help. It counts.",
+  text:"Jack does the best baa in nursery history. It's loud. It's long. A grandad weeps.\n\nIn the passport queue at Gatwick, Anna watches your livestream and gets the entire queue to cheer. A border officer wipes away a tear.\n\nANNA: You remembered!! x\n\nYou did. Sort of. Eventually. With help. It counts.",
 },
 
 end_lumber: {

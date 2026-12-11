@@ -16,4 +16,4 @@ Plain static HTML/CSS/JS with no build step. Open `index.html` (or serve the fol
 - `js/sprites.js`: pixel art. `PAL` holds the colours (Jack's hair is `h`, Tom's flannel is `R`/`N`/`r`).
 - `js/scenes.js`: the backgrounds (bedroom, kitchen, hallway, Brighton seafront, bus, studio, nativity, living room).
 
-Found endings are saved in the player's browser.
+Found endings are saved in the player's browser. The first ending ever reached plays "Anchoress" by Dying Tides (`music/ending.mp3`); later endings play a short jingle, with a button to play the song again.
