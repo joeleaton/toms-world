@@ -9,11 +9,12 @@ const PAL = {
   R:'#5c2233', N:'#262640', r:'#a8404f', // the legendary plaid flannel
   T:'#9b9ca3', // grey tee
   J:'#2d3a57', O:'#3a2a20', // jeans, shoes
-  h:'#c99a5b', P:'#d8473a', p:'#f3e3c0', // Jack: hair, jumper, stripe
+  h:'#cfa96a', P:'#d8473a', p:'#f3e3c0', // Jack: hair, jumper, stripe
   w:'#f7f7f2', v:'#d6d6cc', e:'#f0a8a8', // sheep wool, wool shade, ears
   c:'#3f7a4a', C:'#2f5f38', // generic coat / shade
   b:'#c62f2f', d:'#8f1f1f', // hats
-  y:'#f2c14e', g:'#9aa0a6', L:'#5a3a22'
+  y:'#f2c14e', g:'#9aa0a6', L:'#5a3a22',
+  a:'#f4d77e', A:'#d9b455', n:'#2c3e6e', u:'#f4f4f4', k:'#24242c' // Anna
 };
 
 const TOM_HEAD = [
@@ -30,16 +31,28 @@ const TOM_HEAD = [
   '....KBBBBBBK....',
   '.....KSSSSK.....',
 ];
-const TOM_BODY = [
-  '..KRNrRTTRrNRK..',
-  '.KRNRrRTTRrRNRK.',
-  '.KNRNRRTTRRNRNK.',
-  '.KrRrNRTTRNrRrK.',
-  '.KRNRrRTTRrRNRK.',
-  '.KNRNRRTTRRNRNK.',
-  '.KrRrNRTTRNrRrK.',
-  '.KRNRrRTTRrRNRK.',
-  '.KSKRNRTTRNRKSK.',
+const TOM_BODY = [ // skinny Tom
+  '...KRNrTTrNRK...',
+  '..KRNRrTTrRNRK..',
+  '..KNRNRTTRNRNK..',
+  '..KrRrNTTNrRrK..',
+  '..KRNRrTTrRNRK..',
+  '..KNRNRTTRNRNK..',
+  '..KrRrNTTNrRrK..',
+  '..KRNRrTTrRNRK..',
+  '..KSKNRTTRNKSK..',
+];
+const TOM_LEGS = [
+  '....KJJJJJJK....',
+  '....KJJKKJJK....',
+  '....KJK..KJK....',
+  '....KJK..KJK....',
+  '....KJK..KJK....',
+  '....KJK..KJK....',
+  '....KJK..KJK....',
+  '....KJK..KJK....',
+  '...KOOK..KOOK...',
+  '...KKKK..KKKK...',
 ];
 const LEGS_STAND = [
   '...KJJJJJJJJK...',
@@ -54,14 +67,14 @@ const LEGS_STAND = [
   '..KKKKK..KKKKK..',
 ];
 const LEGS_RUN = [
-  '...KJJJJJJJJK...',
-  '..KJJJKKKJJJK...',
-  '..KJJK...KJJJK..',
-  '.KJJK.....KJJK..',
-  '.KJJK......KJJK.',
-  'KJJK.......KJJK.',
-  'KOOOK......KOOK.',
-  'KKKKK......KKKK.',
+  '....KJJJJJJK....',
+  '...KJJKKKJJK....',
+  '...KJK...KJJK...',
+  '..KJK.....KJK...',
+  '..KJK......KJK..',
+  '.KJK.......KJK..',
+  '.KOOK......KOOK.',
+  '.KKKK......KKKK.',
   '................',
   '................',
 ];
@@ -98,24 +111,51 @@ function person(hat, longHair){
 }
 
 const JACK = [
-  '..KKKKKK..',
+  '..h..h.h..',
   '.KhhhhhhK.',
   'KhhhhhhhhK',
-  'KhSSSSSShK',
+  'KhSShSShhK',
   'KSSESSESSK',
   'KSSSSSSSSK',
   '.KSSKKSSK.',
   '..KKSSKK..',
+  '..KPPPPK..',
+  '.KPpPPpPK.',
   '.KPPPPPPK.',
-  'KPpPPPPpPK',
-  'KPPPPPPPPK',
-  'KSppppppSK',
-  '.KPPPPPPK.',
-  '.KJJJJJJK.',
-  '.KJJKKJJK.',
-  '.KJJKKJJK.',
-  'KOOOKKOOOK',
-  'KKKK..KKKK',
+  '.KSppppSK.',
+  '..KPPPPK..',
+  '..KJJJJK..',
+  '..KJKKJK..',
+  '..KJKKJK..',
+  '.KOOKKOOK.',
+  '.KKK..KKK.',
+];
+// Anna: short, smiley, blonde, exec blazer
+const ANNA = [
+  '....KKKKKKKK....',
+  '...KaaaaaaaaK...',
+  '..KaaaaaaaaaaK..',
+  '..KaaaaSSSSSaK..',
+  '.KaSSSSSSSSSSaK.',
+  '.KaSSESSSSESSaK.',
+  '.KaSSSSSSSSSSaK.',
+  '.KaSeSSssSSeSaK.',
+  '.KaSKSSSSSSKSaK.',
+  '.KAaSKwwwwKSaAK.',
+  '..KaKSSSSSSKaK..',
+  '.....KSSSSK.....',
+  '...KnnuuuunnK...',
+  '..KnnnuuuunnnK..',
+  '.KnnnnuuuunnnnK.',
+  '.KnnnnnuunnnnnK.',
+  '.KnnnnnnnnnnnnK.',
+  '.KSKnnnnnnnnKSK.',
+  '...KkkkkkkkkK...',
+  '...KkkK..KkkK...',
+  '...KkkK..KkkK...',
+  '...KkkK..KkkK...',
+  '..KOOOK..KOOOK..',
+  '..KKKKK..KKKKK..',
 ];
 const SHEEP_HEAD = [
   '..KK.KK.KK..',
@@ -161,10 +201,11 @@ const GLYPH = {
 
 // Character registry: map + palette overrides.
 const SPRITES = {
-  tom:      { map: TOM_HEAD.concat(TOM_BODY, LEGS_STAND) },
-  tomRun:   { map: TOM_HEAD.concat(TOM_BODY, LEGS_RUN),   alt: TOM_HEAD.concat(TOM_BODY, LEGS_STAND) },
+  tom:      { map: TOM_HEAD.concat(TOM_BODY, TOM_LEGS) },
+  tomRun:   { map: TOM_HEAD.concat(TOM_BODY, LEGS_RUN),   alt: TOM_HEAD.concat(TOM_BODY, TOM_LEGS) },
   tomHead:  { map: TOM_HEAD.slice(0,11) },
   jack:     { map: JACK },
+  anna:     { map: ANNA },
   jackSheep:{ map: JACK_SHEEP },
   jackLumber:{ map: JACK_LUMBER },
   girl:     { map: JACK, pal:{h:'#3a2414',P:'#e46aa8',p:'#ffffff'} },

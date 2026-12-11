@@ -116,3 +116,9 @@ button.big:hover,#end button:hover,#gallery button:hover{filter:brightness(1.15)
   #start,#text.typing::after{animation:none}
   #toast span{animation-duration:2.5s}
 }
+
+#real{margin:4px 0;display:flex;align-items:center;gap:14px;text-align:left}
+#real img{width:clamp(110px,26vw,170px);aspect-ratio:1;image-rendering:pixelated;border:4px solid #000;box-shadow:0 0 0 3px var(--accent),6px 6px 0 3px var(--red)}
+#real figcaption{font:clamp(9px,1.6vw,11px)/1.8 'Press Start 2P',monospace;color:var(--accent)}
+
+.epi{margin:0;max-width:34em;color:#9dff6a;font-size:clamp(16px,2.8vw,21px)}

@@ -125,6 +125,11 @@ function showEnd(){
   ];
   $('end-stats').innerHTML = rows.map(()=>'<li></li>').join('');
   [...$('end-stats').children].forEach((li,i)=>{ li.textContent = rows[i][0] + ': '; const b=document.createElement('b'); b.textContent = rows[i][1]; li.appendChild(b); });
+  const epi = {
+    knee:'Meanwhile: your knee appointment has been moved to Christmas Eve. You have already double-booked it.',
+    sam:'Meanwhile: Sam did the LA call in your glasses. They called him Moby.',
+  }[st.flags.clash] || (node.ending.id==='forgot' ? 'Meanwhile: you also missed your knee appointment and a call with LA. Big day for missing things.' : '');
+  $('epi').textContent = epi; $('epi').hidden = !epi;
   $('gift').textContent = GIFT.message;
   $('end').classList.remove('hidden');
 }
@@ -146,7 +151,7 @@ function titleScreen(){
   const f = found();
   $('found').textContent = f.length ? 'ENDINGS FOUND: ' + f.length + ' / ' + ENDINGS.length : '';
   $('title').classList.remove('hidden'); $('end').classList.add('hidden'); $('gallery').classList.add('hidden');
-  $('text').textContent = "Meet Tom. Gamer. Runner. Dad. Creative director. Owner of one (1) legendary flannel shirt.\n\nHe is not Moby.\n\nToday, Tom has to remember THE THING.";
+  $('text').textContent = "Meet Tom. Gamer. Runner (bad knee). Dad. Creative director. Pop-punk survivor. Owner of one (1) legendary flannel shirt. No calendar.\n\nHe is not Moby.\n\nToday, Tom has to remember THE THING.";
   $('choices').innerHTML = '';
   button('Press start', '▶', 'next', start);
 }
@@ -175,7 +180,7 @@ document.addEventListener('keydown', e=>{
 function drawCast(t){
   const sc = SCENES[mode==='title' ? 'title' : val(node.scene)];
   const cast = mode==='title'
-    ? [{s:'tom', x:134, big:true}]
+    ? [{s:'tom', x:100, big:true}, {s:'jack', x:134, big:true}, {s:'anna', x:156, big:true}]
     : (val(node.cast) || []);
   for(const [i, c] of cast.entries()){
     let spr = SPRITES[c.s]; if(!spr) continue;

@@ -108,7 +108,7 @@ dropoff: {
   cast:[{s:'tom', x:40}, {s:'jack', x:70}, {s:'teacher', x:100}],
   text:"Nursery drop-off. Brighton drizzle, falling sideways.\n\nMiss Penny beams at you. \"Big day! See you at three, Tom, and don't forget the—\"\n\nBehind her, a child touches Jack's snack. Jack screams like a fire alarm. You never hear the end of the sentence.\n\nRight. Work.",
   choices:[
-    {t:"Run to the studio along the seafront. You're a runner.", to:'run'},
+    {t:"Run to the studio along the seafront. (Your knee surgeon said, and we quote, \"Do NOT run, Tom.\")", to:'run', fx:{cool:1}},
     {t:"Get the bus. Top deck, front seat, like a king.", to:'bus'},
   ]
 },
@@ -117,7 +117,7 @@ run: {
   time:'09:05', scene:'seafront',
   cast:[{s:'tomRun', x:60, outfit:'run'}, {s:'fan', x:130, flip:true, emote:'!'}],
   fx:{moby:1},
-  text:"You run along the seafront. The wind is 40mph and blowing directly into your face, as is Brighton tradition.\n\nA man in a bobble hat points a chip at you.\n\n\"OI! MOBY! PLAY PORCELAIN!\"",
+  text:"You run along the seafront. The wind is 40mph and blowing directly into your face, as is Brighton tradition. Your bad knee makes a noise like someone stepping on bubble wrap.\n\nA man in a bobble hat points a chip at you.\n\n\"OI! MOBY! PLAY PORCELAIN!\"",
   choices:[
     {t:"Sign his chip paper: \"Moby x\"", to:'moby_sign', fx:{cool:1, mem:1, set:{moby:true}}},
     {t:"\"I'm not Moby, mate. I'm a creative director.\"", to:'moby_correct'},
@@ -142,7 +142,7 @@ moby_correct: {
 pb: {
   time:'09:20', scene:'seafront',
   cast:[{s:'tomRun', x:120, outfit:'run', emote:'!'}],
-  text:"Lungs: on fire. Legs: jelly. Pride: immense.\n\nYour watch buzzes. NEW 5K PB.\n\nBy the time you reach the studio you've had 47 kudos. Three are from Moby fan accounts.",
+  text:"Lungs: on fire. Legs: jelly. Knee: making a formal complaint. Pride: immense.\n\nYour watch buzzes. NEW 5K PB.\n\nBy the time you reach the studio you've had 47 kudos. Three are from Moby fan accounts.",
   choices:[{t:"Walk into the studio like a hero. A sweaty hero.", to:'studio'}]
 },
 
@@ -150,7 +150,7 @@ bus: {
   time:'09:00', scene:'bus',
   cast:[{s:'tom', x:40, phone:true}, {s:'girl', x:130, y:71, flip:true, emote:'?'}],
   fx:{moby:1},
-  text:"Top deck. Front seat. You are the captain of the number 7.\n\nYou play a roguelike on your phone and miss your stop by four stops.\n\nA small girl across the aisle stares at you for a full minute. Then:\n\n\"Mummy. Is that MOBY?\"",
+  text:"Top deck. Front seat. You are the captain of the number 7.\n\nHeadphones on. A noughties indie playlist. You air-drum the whole of a song about a girl from a Northern town and miss your stop by four stops.\n\nA small girl across the aisle stares at you for a full minute. Then:\n\n\"Mummy. Is that MOBY?\"",
   choices:[
     {t:"Nod. Wave mysteriously.", to:'bus_wave', fx:{cool:1, set:{moby:true}}},
     {t:"\"No, I'm Tom. I make video games!\"", to:'bus_tom', fx:{dad:1}},
@@ -179,6 +179,7 @@ studio: {
     {t:"\"Love it. But what if it was a soulslike?\"", to:'pitch_souls', fx:{cool:1, set:{pitch:'souls'}}},
     {t:"\"What if... the hero was a sheep?\"", to:'pitch_sheep', fx:{mem:1, set:{pitch:'sheep'}}},
     {t:"\"Can you pet the dog?\"", to:'pitch_dog', fx:{cool:1, set:{pitch:'dog'}}},
+    {t:"\"Love it. But the soundtrack is ALL pop punk.\"", to:'pitch_punk', fx:{cool:2, set:{pitch:'punk'}}},
   ]
 },
 
@@ -196,6 +197,13 @@ pitch_sheep: {
   choices:[{t:"Nod wisely. Wait for lunch.", to:'lunch'}]
 },
 
+pitch_punk: {
+  time:'10:04', scene:'studio',
+  cast:[{s:'tom', x:150, emote:'♪'}, {s:'sam', x:20, emote:'?'}],
+  text:"\"A cosy farming game,\" you say, \"where every crop is harvested to a pop-punk banger. Power chords. A key change on the turnips. A bridge where everyone jumps.\"\n\nSam, who was born in 2001, looks it up.\n\n\"Oh,\" says Sam. \"Oh, these slap.\"\n\nYou feel seventeen. Your knee feels ninety.",
+  choices:[{t:"Nod wisely. Wait for lunch.", to:'lunch'}]
+},
+
 pitch_dog: {
   time:'10:04', scene:'studio',
   cast:[{s:'tom', x:150, emote:'♥'}, {s:'sam', x:20}],
@@ -207,7 +215,7 @@ lunch: {
   time:'12:30', scene:'studio',
   cast:[{s:'tom', x:110, emote:'?'}, {s:'sam', x:70}],
   fx:{mem:1},
-  text:s=>"Lunch. You check your bag. You have brought: a banana, a USB-C cable, a Game Boy with no batteries" + (s.flags.costume ? " and a fluffy onesie with ears" : "") + ".\n\nNo lunch.\n\nSam leans over. \"Hey, isn't today Jack's thing? In stand-up on Monday you said, and I quote, 'Someone remind me about Jack's thing on Thursday.'\"\n\nIt's Thursday.",
+  text:s=>"Lunch. You check your bag. You have brought: a banana, a USB-C cable, a Game Boy with no batteries, a gig ticket stub from 2004" + (s.flags.costume ? " and a fluffy onesie with ears" : "") + ".\n\nNo lunch.\n\nSam leans over. \"Hey, isn't today Jack's thing? In stand-up on Monday you said, and I quote, 'Someone remind me about Jack's thing on Thursday.'\"\n\nIt's Thursday.",
   choices:[
     {t:"Ring the nursery. Swallow your pride.", to:'call_nursery', fx:{mem:9}},
     {t:"Think REALLY hard. You've got this.", to:s=> s.mem>=BRAIN_NEEDED ? 'epiphany' : 'blank'},
@@ -219,7 +227,7 @@ call_nursery: {
   time:'12:34', scene:'studio',
   cast:[{s:'tom', x:110, phone:true}, {s:'sam', x:70}],
   text:"\"Little Pebbles Nursery, Miss Penny speaking!\"\n\n\"Hi, it's Tom, Jack's dad. Random question. Is there... a thing today?\"\n\nA long pause. The pause of a woman who has met a lot of dads.\n\n\"The nativity, Tom. Three o'clock. Jack is Sheep Number Three. He has been practising his baa for six weeks.\"",
-  choices:[{t:"OH. Oh no. Oh yes. OK.", to:'remember'}]
+  choices:[{t:"OH. Oh no. Oh yes. OK.", to:'clash'}]
 },
 
 epiphany: {
@@ -227,14 +235,25 @@ epiphany: {
   cast:[{s:'tom', x:110, emote:'!'}, {s:'sam', x:70}],
   fx:{mem:9},
   text:"You close your eyes.\n\nBaa-ing at dawn. Anna's 🐑. The blob with legs. 3PM!!! \"See you at three, Tom.\"\n\nThe clues slot together like the best puzzle you've ever designed.\n\nYou stand up so fast the beanbag makes a noise.",
-  choices:[{t:"IT'S—", to:'remember'}]
+  choices:[{t:"IT'S—", to:'clash'}]
 },
 
 playtest: {
   time:'14:47', scene:'playtest',
   cast:[{s:'tom', x:10, phone:true}],
   text:"\"One quick round.\"\n\nYou look up. The office is empty. It's 2:47pm.\n\nYou've found a bug where the farmer can T-pose through walls. You have also found 4 missed calls from Anna and a text:\n\nANNA: NATIVITY. 3PM. SHEEP. TOM.\nANNA: 🐑🐑🐑🐑🐑",
-  choices:[{t:"Oh no.", to:'remember'}]
+  choices:[{t:"Oh no.", to:'clash'}]
+},
+
+clash: {
+  time:s=> s.flags.late ? '14:48' : '12:38', scene:s=> s.flags.late ? 'playtest' : 'studio',
+  cast:[{s:'tom', x:88, phone:true, emote:'!'}],
+  text:"Hang on. Your phone is buzzing. You don't own a calendar (\"calendars are for people with no imagination\"), so you check your email for the first time this week.\n\nToday at 3pm you have ALSO said yes to:\n\n- Pre-op check for your knee (Orthopaedics, 3:00pm)\n- A call with the publisher in Los Angeles (3:00pm)\n\nYou are triple-booked. Again.",
+  choices:[
+    {t:"Move the knee appointment. The knee has waited this long.", to:'remember', fx:{dad:1, set:{clash:'knee'}}},
+    {t:"Send Sam to the publisher call. Lend him your glasses.", to:'remember', fx:{cool:1, set:{clash:'sam'}}},
+    {t:"Do all three at once. How hard can it be?", to:'remember', fx:{cool:1, set:{clash:'triple'}}},
+  ]
 },
 
 remember: {
@@ -249,7 +268,7 @@ remember: {
   },
   choices:[
     {t:"Stroll to the nursery like a functioning adult.", to:'hall', if:s=>!s.flags.late && s.flags.costume},
-    {t:"Leg it home for the costume. You're a runner!", to:'home_dash', if:s=>!s.flags.late && !s.flags.costume, fx:{dad:1, set:{costume:true}}},
+    {t:"Leg it home for the costume. One more run won't hurt the knee. (It will.)", to:'home_dash', if:s=>!s.flags.late && !s.flags.costume, fx:{dad:1, set:{costume:true}}},
     {t:"Make a costume from office supplies. You're a creative director. Direct some creativity.", to:'improv', if:s=>!s.flags.late && !s.flags.costume, fx:{cool:1, set:{improv:true, shirt:'off'}}},
     {t:"RUN. This is what all those 6am runs were for.", to:'late_run', if:s=>s.flags.late && s.flags.costume, fx:{dad:1}},
     {t:"RUN, and improvise a costume on the way.", to:'late_improv', if:s=>s.flags.late && !s.flags.costume, fx:{set:{improv:true, shirt:'off'}}},
@@ -274,7 +293,7 @@ improv: {
 late_run: {
   time:'14:59', scene:'street',
   cast:[{s:'tomRun', x:80}],
-  text:"You run. Through the Lanes. Past the Pavilion. Over a man doing tai chi. You hurdle a bin like an Olympian.\n\nYour watch says your heart rate is \"concerning\".\n\nYou burst into the nursery hall at 2:59 and 58 seconds.",
+  text:"You run. Your knee screams. You scream back. Through the Lanes. Past the Pavilion. Over a man doing tai chi. You hurdle a bin like an Olympian.\n\nYour watch says your heart rate is \"concerning\".\n\nYou burst into the nursery hall at 2:59 and 58 seconds.",
   choices:[{t:"Into the hall!", to:'hall'}]
 },
 
@@ -300,7 +319,7 @@ hall: {
                     : "\"Daddy! You REMEMBERED!\"\n\n\"Course I did, mate,\" you lie, beautifully."),
   choices:[
     {t:"Uh oh. Why is the CD player making that noise?", to:'cd_break', if:s=>s.flags.moby, fx:{moby:1}},
-    {t:"Lights. Camera. BAA.", to:s=> s.flags.improv ? 'end_lumber' : 'end_legend', if:s=>!s.flags.moby},
+    {t:"Lights. Camera. BAA.", to:s=> s.flags.clash==='triple' ? 'end_triple' : s.flags.improv ? 'end_lumber' : 'end_legend', if:s=>!s.flags.moby},
   ]
 },
 
@@ -309,8 +328,8 @@ cd_break: {
   cast:s=>[{s: s.flags.improv ? 'jackLumber' : 'jackSheep', x:90, y:57}, {s:'teacher', x:130, y:43, emote:'!'}, {s:'tom', x:6, emote:'?'}],
   text:"Disaster. The CD player chews up the nativity soundtrack with a horrible whirr. Miss Penny looks close to tears.\n\nA dad at the back stands up.\n\n\"Hang on. Isn't that MOBY?\"\n\nForty phones swing towards you.",
   choices:[
-    {t:"Step up. Drop a beat.", to:'end_moby', fx:{cool:3}},
-    {t:"\"Not Moby,\" you sigh, and hum Away in a Manger quietly.", to:s=> s.flags.improv ? 'end_lumber' : 'end_legend', fx:{dad:1}},
+    {t:"Step up. Give them what they want.", to:'end_moby', fx:{cool:3}},
+    {t:"\"Not Moby,\" you sigh, and hum Away in a Manger quietly.", to:s=> s.flags.clash==='triple' ? 'end_triple' : s.flags.improv ? 'end_lumber' : 'end_legend', fx:{dad:1}},
   ]
 },
 
@@ -324,13 +343,13 @@ hall_late: {
 blank: {
   time:'16:00', scene:'studio',
   cast:[{s:'tom', x:110, emote:'♪'}, {s:'sam', x:70, emote:'?'}],
-  text:"You close your eyes and think really, really hard.\n\nYou think about a game you loved in 1997. Whether seagulls have knees. Whether you could pull off a beret.\n\nYou open your eyes. It's 4pm. You've designed an entire new level.\n\nYour brain feels great.",
+  text:"You close your eyes and think really, really hard.\n\nYou think about a game you loved in 1997. Whether seagulls have knees. Whether you could pull off a beret.\n\nYou open your eyes. It's 4pm. You've designed an entire new level.\n\nYour phone has notifications from a knee clinic and Los Angeles. You ignore them. Your brain feels great.",
   choices:[{t:"Head home, whistling.", to:'home_eve'}]
 },
 
 home_eve: {
   time:'18:00', scene:'livingroom',
-  cast:[{s:'tom', x:40, emote:'!'}, {s:'jackSheep', x:110, y:58}],
+  cast:[{s:'tom', x:40, emote:'!'}, {s:'jackSheep', x:100, y:58}, {s:'anna', x:124, y:52, emote:'?'}],
   text:"You get home, whistling. Jack is on the sofa in a fluffy onesie with ears. Anna is next to him, wearing The Face.\n\n\"Daddy,\" says Jack. \"I was the best sheep.\"\n\nThe nativity. Sheep Number Three. Six weeks of baa-ing.\n\nOh no. Oh no no no.",
   choices:[{t:"Do what you do best. Make a game.", to:'end_forgot'}]
 },
@@ -355,7 +374,7 @@ end_moby: {
   time:'15:10', scene:'nativity',
   cast:[{s:'jackSheep', x:90, y:57, emote:'♪'}, {s:'teacher', x:130, y:43, emote:'♥'}, {s:'tom', x:6, emote:'♪'}],
   ending:{id:'moby', title:'MOBY: LIVE AT LITTLE PEBBLES'},
-  text:"You beatbox. You hum. You loop Jack's baa on your phone into a chilled-out electronic Away in a Manger.\n\nForty under-fives rave. Miss Penny is crying again, but in a good way. Mary crowd-surfs.\n\nBy six it's on the local news: \"MOBY PLAYS SECRET NURSERY GIG\". You never correct them. Jack tells everyone his dad is \"basically famous\".",
+  text:"They want Moby. They get pop punk.\n\nYou count in \"ONE TWO THREE FOUR\" and deliver Away in a Manger at 190bpm, with Jack on backing baas. You finish with a knee slide. Your knee will never forgive you.\n\nForty under-fives start a mosh pit. Mary crowd-surfs. Miss Penny is crying again, but in a good way.\n\nThe local news runs it: \"MOBY GOES POP PUNK AT SECRET NURSERY GIG\". Jack tells everyone his dad is \"basically famous\".",
 },
 
 end_late: {
@@ -365,9 +384,16 @@ end_late: {
   text:"You missed it. But Jack doesn't care, because Jack is four, and you are here.\n\nHe performs the whole thing again, just for you: the baa, the bow, and a bit he made up about a dinosaur.\n\nStanding ovation. (One person. Slightly crying.)\n\nANNA: Did you make it??\nYOU: I got the encore x",
 },
 
+end_triple: {
+  time:'15:10', scene:'nativity',
+  cast:[{s:'jackSheep', x:90, y:57, emote:'♪'}, {s:'teacher', x:130, y:43, emote:'?'}, {s:'tom', x:6, phone:true, emote:'!'}],
+  ending:{id:'triple', title:'TRIPLE-BOOKED, TRIPLE-WINNING'},
+  text:"Laptop on a tiny chair: Los Angeles. Phone on the other ear: the knee surgeon. Eyes on the stage: Jack.\n\nThe surgeon asks you to bend your knee. LA asks for \"the vision\". Jack baas, magnificently, straight into both calls.\n\nLA: \"...is that the game? The sheep thing? We love it. Greenlit.\"\nSURGEON: \"Mr Tom, are you at a nativity?\"\n\nAnna gets you a calendar for Christmas. You lose it by Boxing Day.",
+},
+
 end_forgot: {
   time:'21:00', scene:'livingroom',
-  cast:[{s:'tom', x:60, emote:'♥'}, {s:'jackSheep', x:110, y:58, emote:'♪'}],
+  cast:[{s:'tom', x:60, emote:'♥'}, {s:'jackSheep', x:100, y:58, emote:'♪'}, {s:'anna', x:124, y:52, emote:'♥'}],
   ending:{id:'forgot', title:"SHEEP QUEST: DIRECTOR'S CUT"},
   text:"You forgot. Badly. But you're a creative director, and creative directors fix things.\n\nBy bedtime you've built Jack a tiny game: SHEEP QUEST. A brave sheep. A big stage. A boss fight against a giant CD player.\n\nJack plays it forty times. Anna plays it once, laughs, and kisses your head.\n\n\"You're an idiot,\" she says. \"But you're our idiot.\"",
 },
@@ -378,5 +404,6 @@ const ENDINGS = [
   {id:'lumber', title:'THE LUMBERJACK SHEEP', hint:'Remember the thing, but not the costume.'},
   {id:'moby',   title:'MOBY: LIVE AT LITTLE PEBBLES', hint:'Embrace being Moby.'},
   {id:'late',   title:'LATE BUT LOVED', hint:'Trust the taxi.'},
+  {id:'triple', title:'TRIPLE-BOOKED, TRIPLE-WINNING', hint:'Say yes to everything.'},
   {id:'forgot', title:"SHEEP QUEST: DIRECTOR'S CUT", hint:'Forget. Completely.'},
 ];
