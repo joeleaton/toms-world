@@ -89,12 +89,15 @@ function typeText(text, done){
   const chars = Array.from(text);
   const finish = ()=>{ clearInterval(typing && typing.iv); typing = null; el.textContent = text; el.classList.remove('typing'); done(); };
   if(reduce){ typing = {finish}; finish(); return; }
+  hint('Press Space or click the text to skip', 'Tap the text to skip');
   typing = { finish, iv: setInterval(()=>{
     i += 2; el.textContent = chars.slice(0,i).join('');
     if(i % 6 === 0 && chars[i] && chars[i] !== ' ') beep(520 + (i%5)*40, .02, 'square', .015);
     if(i >= chars.length) finish();
   }, 22)};
 }
+const touch = matchMedia('(pointer: coarse)').matches;
+function hint(key, tap){ $('foot').textContent = touch ? tap : key; }
 function skip(){ if(typing){ typing.finish(); return true; } return false; }
 $('text').onclick = skip;
 
@@ -109,9 +112,11 @@ function button(label, n, cls, fn){
 }
 function showChoices(){
   const list = (node.choices||[]).filter(c => !c.if || c.if(st));
+  hint(list.length > 1 ? 'Press 1–' + list.length + ' or click to choose' : 'Press 1 or click to continue', list.length > 1 ? 'Tap a choice' : 'Tap to continue');
   list.forEach((c, i)=> button(c.t, i+1, list.length===1?'next':'', ()=>{ applyFx(c.fx); go(val(c.to)); }));
 }
 function showEndButton(){
+  hint('Press 1 or click to see your ending', 'Tap to see your ending');
   addFound(node.ending.id);
   button('See your ending…', 1, 'next', showEnd);
 }
@@ -121,6 +126,7 @@ function rating(){
   return '★'.repeat(n) + '☆'.repeat(5 - n);
 }
 function showEnd(){
+  hint('', '');
   mode = 'end';
   const f = found();
   const all = allFound();
@@ -157,6 +163,7 @@ function showGallery(){
 }
 
 function titleScreen(){
+  hint('Press Enter to start', 'Tap Press Start to begin');
   mode = 'title';
   st = fresh(); node = null; hud(); $('clock').textContent = '--:--';
   const f = found();
@@ -179,7 +186,10 @@ $('song').onclick = ()=> song.paused ? playSong() : stopSong();
 $('gal-close').onclick = ()=> $('gallery').classList.add('hidden');
 
 document.addEventListener('keydown', e=>{
-  if(e.key === ' ' || e.key === 'Enter'){ if(skip()){ e.preventDefault(); return; } }
+  if(e.key === ' ' || e.key === 'Enter'){
+    if(skip()){ e.preventDefault(); return; }
+    if(mode === 'title' && e.key === 'Enter'){ e.preventDefault(); start(); return; }
+  }
   const n = parseInt(e.key, 10);
   if(n >= 1 && n <= 9){
     if(skip()) return;
