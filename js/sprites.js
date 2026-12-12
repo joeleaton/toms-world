@@ -1,3 +1,4 @@
+// Tom's World · © 2026 Joel Eaton
 // Pixel sprites. Each sprite is rows of characters; each character is a palette key, '.' = transparent.
 // Tweak PAL to change colours (e.g. Jack's hair is 'h').
 const PAL = {

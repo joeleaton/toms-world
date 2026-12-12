@@ -1,3 +1,4 @@
+// Tom's World · © 2026 Joel Eaton
 // Backgrounds, drawn with rectangles on a 192x108 canvas. t = seconds since start.
 const W = 192, H = 108;
 let _c;

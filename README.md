@@ -1,5 +1,7 @@
 # Tom's World
 
+By Joel Eaton. Music: "Anchoress" by Dying Tides.
+
 A tiny retro choose-your-own-adventure about Tom: gamer, runner, dad, creative director. Not Moby.
 
 Plain static HTML/CSS/JS with no build step. Open `index.html` (or serve the folder) and it runs.

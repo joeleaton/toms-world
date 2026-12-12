@@ -1,3 +1,4 @@
+// Tom's World · © 2026 Joel Eaton
 {
 const $ = (id)=>document.getElementById(id);
 const cv = $('cv'), ctx = cv.getContext('2d');
